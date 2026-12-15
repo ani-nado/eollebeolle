@@ -144,6 +144,31 @@ h2 em { color: var(--red); }
 .info a, footer a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .ask { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--navy); color: #fff !important; font-size: 13px; font-weight: 700; text-decoration: none !important; }
 
+/* Lesson banner */
+.lesson { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 20px; background: var(--blush); }
+.lesson i { font-size: 26px; flex: none; }
+.lesson b { display: block; font: 700 19px/1.25 var(--hand); color: var(--red); }
+.lesson small { font-size: 12px; color: var(--mute); }
+
+/* FAQ */
+.faq { padding: 6px 19px; }
+.faq details { border-bottom: 1px dashed var(--line); }
+.faq details:last-child { border: 0; }
+.faq summary { display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--red); font-weight: 800; }
+.faq details[open] summary::after { content: "−"; }
+.faq p { padding: 0 0 14px; color: var(--mute); font-size: 13px; }
+
+/* Invite & share */
+.invite { padding: 22px 19px; }
+.invite .field { margin-top: 12px; }
+.row2 { display: flex; gap: 8px; margin-top: 8px; }
+.row2 .copy { flex: 1; margin: 0; }
+.row2 .copy.alt { background: var(--red); }
+.linkout { display: block; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--ice); font-size: 12px; color: var(--navy); word-break: break-all; }
+.linkout[hidden], .row2[hidden] { display: none; }
+
 /* Info */
 .info { padding: 23px 19px 8.4px; }
 .info li { display: grid; grid-template-columns: 76px 1fr; padding: 10px 0; border-bottom: 1px dashed var(--line); }
@@ -313,6 +338,7 @@ legend i, .field i { color: var(--red); }
       <div class="extra"><span>🧥 의류(스키복) 렌탈</span><b>+25,000원</b></div>
       <div class="extra"><span>🧤 장갑</span><b>+15,000원</b></div>
     </div>
+    <div class="lesson"><i>🎿</i><span><b>풀패키지 = 그룹 강습 2회 포함</b><small>1회차 첫날 오후 · 2회차 둘째 날 오전. 스키 처음이어도 배우면서 타자!</small></span></div>
   </section>
 
   <section>
@@ -336,6 +362,32 @@ legend i, .field i { color: var(--red); }
         <li><time>21:00</time><mark>🍷 무제한 와인바 · 조별 아이스브레이킹</mark></li>
       </ul>
       <p class="note">* 일정은 날씨와 현장 상황에 따라 조금 바뀔 수 있어요.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><span class="chip">FAQ</span><small><i>❄</i>자주 묻는 질문</small></div>
+    <h2>이거 <em>궁금했지?</em></h2>
+    <div class="card faq" style="margin-top:15px">
+      <details><summary>혼자 가도 괜찮아?</summary><p>물론! 혼자 오는 사람도 많이 와. 첫날 밤 조별 아이스브레이킹이랑 무제한 와인바, 둘째 날 얼레벌레의 밤까지 자연스럽게 친해질 시간이 있어.</p></details>
+      <details><summary>스키 처음인데 괜찮아?</summary><p>괜찮아! 풀패키지에는 그룹 강습 2회(첫날 오후, 둘째 날 오전)가 들어 있어. 스키·부츠·헬멧·폴은 두 패키지 모두 포함이라 몸만 오면 돼.</p></details>
+      <details><summary>친구랑 같이 신청해도 돼?</summary><p>당연하지! 아래 '친구 초대 링크'를 만들어서 보내면 친구가 그 링크로 신청할 수 있어.</p></details>
+      <details><summary>신청하면 바로 확정이야?</summary><p>신청서 작성 후 입금이 확인되어야 자리가 확정돼. 확정되면 카톡으로 상세정보 링크를 보내줄게.</p></details>
+      <details><summary>못 가게 되면 환불돼?</summary><p>입금 후에는 환불이 안 돼. 대신 다른 사람에게 양도는 가능해!</p></details>
+      <details><summary>스키복이나 장갑이 없어</summary><p>스키복은 의류 렌탈(+25,000원), 장갑은 +15,000원으로 신청서에서 같이 고를 수 있어.</p></details>
+    </div>
+  </section>
+
+  <section id="invite">
+    <div class="eyebrow"><span class="chip red">친구 초대</span><small><i>❄</i>같이 가면 두 배로 재밌지</small></div>
+    <h2>친구랑 <em>같이 가자!</em></h2>
+    <div class="card invite">
+      <p>내 이름을 넣으면 나만의 초대 링크가 생겨. 친구가 이 링크로 신청하면 누가 초대했는지 남아!</p>
+      <label class="field">내 이름 또는 동아리 이름<input type="text" id="inv-name" maxlength="20" placeholder="예) 김얼레, ○○대 스키동아리"></label>
+      <div class="row2"><button type="button" class="copy" id="inv-make">초대 링크 만들기</button></div>
+      <p class="linkout" id="inv-out" hidden></p>
+      <div class="row2" id="inv-acts" hidden><button type="button" class="copy alt" id="inv-share">카톡·DM으로 보내기</button><button type="button" class="copy" id="inv-copy">링크 복사</button></div>
+      <div class="row2" style="margin-top:14px"><button type="button" class="copy alt" id="share-page">💬 이 페이지 친구한테 공유하기</button></div>
     </div>
   </section>
 
@@ -425,6 +477,7 @@ legend i, .field i { color: var(--red); }
       <dt>계좌</dt><dd>카카오뱅크 3333-32-2468358 유빌롱(UBlong) <button type="button" class="copy" id="copy">계좌번호 복사</button></dd>
     </dl>
     <p class="hint">입금이 확인되어야 자리가 확정돼요. 🍷 무제한 와인바에서 짠하자!</p>
+    <button type="button" class="copy" id="done-share" style="margin:14px auto 0">💬 친구도 데려오기 (내 초대 링크 공유)</button>
         <button type="button" class="send close">캠프 안내 다시 보기</button>
   </div>
 </dialog>
@@ -471,6 +524,16 @@ try {
   if (ref) sessionStorage.setItem('eb-ref', ref);
 } catch { ref = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 40); }
 
+const PAGE = 'https://ani-nado.github.io/eollebeolle/';
+const inviter = ref.startsWith('친구_') ? ref.slice(3) : '';
+const inviteUrl = name => PAGE + '?ref=' + encodeURIComponent('친구_' + name.trim().replace(/\s+/g, ''));
+async function share(url, text) {
+  const data = { title: '얼레벌레 스키캠프', text, url };
+  if (navigator.share) { try { await navigator.share(data); return true; } catch (e) { if (e.name === 'AbortError') return true; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); alert('링크를 복사했어! 카톡이나 DM에 붙여넣어 줘.'); return true; } catch { prompt('이 링크를 복사해서 보내줘', url); }
+}
+const SHARE_TEXT = '공부도 일도 내려놓고 얼레벌레 스키 타러 가자! ⛷️ 2/19~21 모나 용평, 셔틀·숙박·리프트·장비·식사·와인바까지 하루 약 12만원 🍷';
+
 const sheet = $('#sheet'), form = $('#form'), done = $('.done'), head = $('.sheet-head'), btn = $('#btn'), err = $('#err');
 const won = n => n.toLocaleString('ko-KR') + '원';
 const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
@@ -495,6 +558,14 @@ function loadStatus() {
   }).catch(() => {});
 }
 loadStatus();
+
+function prefillRef() {
+  if (!inviter) return;
+  form.channel.value = '지인 추천';
+  $('#etc').hidden = false;
+  if (!form.channelEtc.value) form.channelEtc.value = inviter;
+}
+prefillRef();
 
 $('#open-form').addEventListener('click', () => {
   show(false);
@@ -559,7 +630,8 @@ form.addEventListener('submit', e => {
     $('#d-pkg').textContent = r.pkgName + (r.giftGloves ? ' + 장갑 증정' : '');
     $('#d-total').textContent = won(r.total);
     $('#d-dep').textContent = r.depositor;
-    form.reset(); calc();
+    lastName = data.name;
+    form.reset(); calc(); prefillRef();
     $('#etc').hidden = true;
     show(true);
     done.focus();
@@ -569,6 +641,28 @@ form.addEventListener('submit', e => {
     loadStatus();
   }).finally(() => { if (!full) { btn.disabled = false; btn.textContent = '얼레벌레 신청하기!'; } });
 });
+
+/* Invite links & share */
+const invName = $('#inv-name'), invOut = $('#inv-out');
+function makeInvite() {
+  const n = invName.value.trim();
+  if (!n) { invName.focus(); invName.placeholder = '이름을 먼저 적어줘!'; return ''; }
+  const url = inviteUrl(n);
+  invOut.textContent = url; invOut.hidden = false; $('#inv-acts').hidden = false;
+  return url;
+}
+$('#inv-make').addEventListener('click', makeInvite);
+invName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); makeInvite(); } });
+$('#inv-share').addEventListener('click', () => { const u = makeInvite(); if (u) share(u, `${invName.value.trim()}이(가) 초대했어! ` + SHARE_TEXT); });
+$('#inv-copy').addEventListener('click', async e => {
+  const u = makeInvite(); if (!u) return;
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(u); b.textContent = '복사했어요!'; } catch { prompt('이 링크를 복사해 줘', u); }
+  setTimeout(() => { b.textContent = '링크 복사'; }, 2000);
+});
+$('#share-page').addEventListener('click', () => share(ref ? PAGE + '?ref=' + encodeURIComponent(ref) : PAGE, SHARE_TEXT));
+let lastName = '';
+$('#done-share').addEventListener('click', () => share(lastName ? inviteUrl(lastName) : PAGE, (lastName ? `${lastName}이(가) 먼저 신청했어! ` : '') + SHARE_TEXT));
 
 $('#copy').addEventListener('click', async e => {
   const b = e.currentTarget;
