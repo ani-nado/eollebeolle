@@ -182,11 +182,12 @@ legend i, .field i { color: var(--red); }
 .copy { display: block; margin-top: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; }
 .done .demo { margin: 12px 0; }
 .perday { width: fit-content; margin: 4px auto 14px; padding: 10px 22px; border-radius: 20px; background: #fff; color: var(--navy); text-align: center; font-size: 13px; font-weight: 600; line-height: 1.45; box-shadow: 0 10px 24px rgba(31, 42, 77, .18); }
-.perday b { display: block; font: 700 30px/1.15 var(--hand); color: var(--red); }
+.perday b { display: block; font: 700 46px/1.05 var(--hand); color: var(--red); }
 .perday small { display: block; font-size: 11px; font-weight: 500; color: var(--mute); }
 .pack .day { display: block; font-size: 13px; font-weight: 700; color: var(--navy); }
-.pack .day b { font: 700 26px/1.2 var(--hand); color: var(--red); }
-.pack strong { font-size: 14px !important; color: var(--mute) !important; font-weight: 700 !important; }
+.pack .day b { display: block; font: 700 min(40px, 8.6vw)/1.1 var(--hand); color: var(--red); white-space: nowrap; }
+.pack .tot { display: block; margin: 4px 0 6px; font-size: 11px; color: var(--mute); }
+.pick .tot { font-size: 11px; margin-bottom: 4px; }
 .pd { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; font-style: normal; font-weight: 700; vertical-align: 2px; }
 .error { display: block; width: 100%; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--red); }
 .agree { flex-wrap: wrap; }
@@ -213,7 +214,7 @@ legend i, .field i { color: var(--red); }
     <span class="badge">❄ 2027 겨울 · 얼레벌레 참가자 대모집 ❄</span>
     <h1>얼레벌레<br>스키캠프</h1>
     <p class="lead">공부도 일도 내려놓고, 얼레벌레 놀러가자!</p>
-    <p class="perday">셔틀·숙박·리프트권·장비·식사·와인바까지<br><b>하루 약 12만원</b><small>2박 3일 올패키지 359,000원 ÷ 3일</small></p>
+    <p class="perday">셔틀·숙박·리프트권·장비·식사·와인바까지<br><b>하루 약 12만원</b><small>올패키지 2박 3일 총액을 3일로 나눈 금액</small></p>
     <div class="photo">
       <img src="snowman-hero.jpg" width="900" height="551" alt="눈밭에서 빨간 베레모와 목도리를 하고 손을 흔드는 눈사람, 말풍선에 마니들 놀러와">
     </div>
@@ -269,8 +270,8 @@ legend i, .field i { color: var(--red); }
     <h2>패키지는 <em>두 가지!</em></h2>
     <p class="sub">셔틀부터 숙박·리프트권·장비·식사·와인바까지 다 포함한 가격을 3일로 나눴어요.</p>
     <div class="packs">
-      <div class="pack"><h3>올패키지</h3><span class="day">하루 <b>약 12만원</b></span><strong>2박 3일 359,000원</strong><p>셔틀·리프트권·숙박·식사·장비·보험·이벤트 + 🍷 무제한 와인바</p></div>
-      <div class="pack"><h3>풀패키지</h3><span class="day">하루 <b>15.3만원</b></span><strong>2박 3일 459,000원</strong><p>올패키지 전부 + 그룹 강습</p></div>
+      <div class="pack"><h3>올패키지</h3><span class="day">하루 <b>약 12만원</b></span><small class="tot">2박 3일 총 359,000원</small><p>셔틀·리프트권·숙박·식사·장비·보험·이벤트 + 🍷 무제한 와인바</p></div>
+      <div class="pack"><h3>풀패키지</h3><span class="day">하루 <b>15.3만원</b></span><small class="tot">2박 3일 총 459,000원</small><p>올패키지 전부 + 그룹 강습</p></div>
       <div class="extra"><span>🧥 의류(스키복) 렌탈</span><b>+25,000원</b></div>
       <div class="extra"><span>🧤 장갑</span><b>+15,000원</b></div>
     </div>
@@ -320,7 +321,7 @@ legend i, .field i { color: var(--red); }
   </footer>
 </main>
 
-<div class="cta"><button type="button" class="snowcap" id="open-form">신청서 작성하러 가기 →</button></div>
+<div class="cta"><button type="button" class="snowcap" id="open-form">하루 약 12만원, 지금 신청하기 →</button></div>
 
 <canvas class="snow" aria-hidden="true"></canvas>
 
@@ -334,8 +335,8 @@ legend i, .field i { color: var(--red); }
         <h3 class="step"><i>1</i>패키지 고르기</h3>
     <fieldset data-need="패키지를 골라 주세요.">
       <legend class="sr">패키지</legend>
-      <label class="pick"><input type="radio" name="pkg" value="ALL" data-price="359000" data-name="올패키지" required><span><b>올패키지</b><strong>359,000원 <em class="pd">하루 약 12만원</em></strong><small>🍷 무제한 와인바 · 셔틀 · 리프트권 · 숙박 · 식사 · 스키/부츠 · 헬멧/폴 · 레저보험 · 이벤트 상품</small></span></label>
-      <label class="pick"><input type="radio" name="pkg" value="FULL" data-price="459000" data-name="풀패키지"><span><b><u>강습 포함</u> 풀패키지</b><strong>459,000원 <em class="pd">하루 15.3만원</em></strong><small>올패키지 전부 (🍷 무제한 와인바 포함) + 그룹 강습</small></span></label>
+      <label class="pick"><input type="radio" name="pkg" value="ALL" data-price="359000" data-name="올패키지" required><span><b>올패키지</b><strong>하루 약 12만원</strong><small class="tot">2박 3일 총 359,000원</small><small>🍷 무제한 와인바 · 셔틀 · 리프트권 · 숙박 · 식사 · 스키/부츠 · 헬멧/폴 · 레저보험 · 이벤트 상품</small></span></label>
+      <label class="pick"><input type="radio" name="pkg" value="FULL" data-price="459000" data-name="풀패키지"><span><b><u>강습 포함</u> 풀패키지</b><strong>하루 15.3만원</strong><small class="tot">2박 3일 총 459,000원</small><small>올패키지 전부 (🍷 무제한 와인바 포함) + 그룹 강습</small></span></label>
     </fieldset>
     <fieldset>
       <legend>추가 옵션</legend>
