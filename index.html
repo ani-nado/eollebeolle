@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>얼레벌레 스키캠프 신청</title>
+<meta name="claude:search" content="겨울 2박 3일 스키캠프 참가 신청 페이지. 눈사람 사진과 내리는 눈 위에 포함 내역, 패키지 가격, 날짜별 일정, 안내 사항을 보여주고 신청서 작성 창을 연다. 스키 여행 모집 랜딩 페이지.">
+<meta name="description" content="2박 3일 겨울 스키캠프 참가 신청 페이지">
+<script>if (new URLSearchParams(location.search).get('p') === 'info') location.replace('https://eollebeolle.netlify.app/?p=info');</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⛄</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
+<style>
+:root {
+  --navy: #1f2a4d; --navy-2: #2f3b66; --red: #d93340; --pink: #ff8fa0; --blush: #fde9eb;
+  --ice: #eef3fb; --mute: #66708f; --line: #d9e0ef; --dash: #b9c3dc; --flake: #9db4dc;
+  --body: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --hand: Gaegu, Pretendard, sans-serif;
+  --shadow-item: 0 2px 8px rgba(31, 42, 77, .04);
+  --shadow-pack: 0 2px 10px rgba(31, 42, 77, .05);
+  --shadow-card: 0 12px 32px rgba(69, 107, 169, .1), inset 0 1px 0 #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 14px/1.6 var(--body); color: var(--navy); background: var(--ice); -webkit-font-smoothing: antialiased; letter-spacing: -.16px; overflow-wrap: anywhere; }
+ul { list-style: none; }
+i, em { font-style: normal; }
+img, svg { display: block; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #456ba9; outline-offset: 2px; }
+h1, h2, h3, .date, .lead, .seats-label { font-family: var(--hand); font-weight: 700; letter-spacing: 0; }
+
+.backdrop { position: fixed; inset: 0 0 auto; height: 100vh; z-index: -1; background:
+  radial-gradient(circle at 20% 30%, #fff 1.2px, transparent 1.8px) 0 0 / 46px 46px,
+  radial-gradient(circle at 70% 80%, #fff 1px, transparent 1.6px) 0 0 / 31px 31px,
+  linear-gradient(#eef3fb, #fafcff); }
+.snow { position: fixed; inset: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 5; }
+
+/* Scalloped snow lying along the top edge */
+.snowcap { position: relative; }
+.snowcap::before { content: ""; position: absolute; left: 16px; right: 16px; top: -8px; height: 16px; border-radius: 0 0 12px 12px;
+  background: radial-gradient(circle at 10px 10px, #fff 9px, transparent 9.6px) 0 0 / 20px 16px, linear-gradient(#fff, #fff) 0 4px / 100% 12px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(31, 42, 77, .12)); }
+
+/* Top picture */
+.hero { position: relative; color: #fff; text-align: center; background: linear-gradient(#3a5f9f, #456ba9); }
+.hero-in { max-width: 540px; margin: 0 auto; padding-top: 34px; }
+.badge { display: block; width: fit-content; margin: 0 auto 16px; padding: 4px 14px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 700; }
+h1 { font-size: 38px; line-height: 1; text-shadow: 0 2px 6px rgba(31, 42, 77, .25); }
+.lead { margin: 10px 20px 6px; font-size: 16px; }
+.photo { position: relative; container-type: inline-size; }
+.photo img, .night-photo img { width: 100%; height: auto; }
+.bubble { position: absolute; left: 60.9%; width: 25.6%; top: 8.1%; color: #2a2a2c; font: 700 3.5cqw/1.17 var(--hand); }
+.drift { position: absolute; left: 0; bottom: 0; width: 100%; height: 46px; }
+
+main { max-width: 540px; margin: -18px auto 0; padding: 0 20px 120px; position: relative; }
+.date { max-width: 420px; margin: 0 auto 14px; padding: 10px 14px; border-radius: 999px; background: var(--red); color: #fff; text-align: center; font-size: 18px; line-height: 28.8px; box-shadow: 0 8px 20px rgba(217, 51, 64, .28); }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chip { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.red { background: var(--red) !important; }
+section { margin-top: 44px; }
+h2 { font-size: 23px; line-height: 1.15; }
+h2 em { color: var(--red); }
+
+/* Wine night */
+.night-in { padding: 26px 20px 20px; }
+.night { border-radius: 28px; background: var(--navy); color: #d6dcf0; box-shadow: 0 14px 30px rgba(31, 42, 77, .22); }
+.night-in > .chip { display: block; width: fit-content; }
+.night h2 { margin: 12px 0 8px; color: var(--pink); }
+.night b { color: #fff; font-weight: 700; }
+.perks { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.perks li { padding: 6px 11px; border-radius: 999px; background: var(--navy-2); color: #fff; font-size: 12px; font-weight: 600; }
+.night-photo { position: relative; border-radius: 20px; overflow: hidden; }
+.night-photo span { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #fff; color: var(--red); font: 700 min(16px, 4.2vw)/1.6 var(--hand); letter-spacing: 0; white-space: nowrap; }
+
+/* Included */
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.eyebrow small { font-size: 12px; font-weight: 600; color: var(--mute); }
+.eyebrow i { color: var(--flake); font-size: 11px; margin-right: 2px; }
+.sub { margin-top: 8px; color: var(--mute); }
+.items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 29px; align-items: start; }
+.items li { display: flex; align-items: center; gap: 10px; height: 47.5px; padding: 0 14px; border-radius: 14px; background: #fff; font-weight: 600; box-shadow: var(--shadow-item); }
+.items i { width: 22px; font-size: 18px; text-align: center; flex: none; }
+.items b { margin-left: auto; font-size: 10.8px; font-weight: 700; color: var(--red); }
+.items .pink { height: 60px; background: var(--blush); }
+.items .wine { height: 60px; background: var(--red); color: #fff; }
+.items .opt { height: 52px; background: none; border: 1px dashed var(--dash); color: var(--mute); box-shadow: none; }
+.seats { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 20px; border-radius: 20px; background: var(--navy); color: #fff; }
+.seats-label { font-size: 18px; }
+.meter { flex: 1; height: 8px; border-radius: 999px; background: var(--navy-2); overflow: hidden; }
+.meter span { display: block; width: 13.33%; height: 100%; border-radius: 999px; background: var(--pink); }
+.seats-num { white-space: nowrap; }
+.seats-num b { font-size: 18px; font-weight: 800; }
+
+/* Prices */
+.packs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+.pack, .extra { border-radius: 20px; background: #fff; box-shadow: var(--shadow-pack); padding: 17px; }
+.pack h3 { font-size: 18px; line-height: 1.6; }
+.pack strong { display: block; font-size: 18px; font-weight: 800; color: var(--red); line-height: 1.6; margin: 2px 0 4.6px; }
+.pack p { font-size: 12px; line-height: 1.5; color: var(--mute); }
+.extra { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+.extra b { font-weight: 700; color: var(--red); }
+
+/* Timetable */
+.card { border-radius: 28px; background: #fff; box-shadow: var(--shadow-card); }
+.plan { margin-top: 15px; padding: 35px 17px 19px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tabs button { height: 57px; padding-bottom: 5px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--mute); font-size: 12px; font-weight: 700; line-height: 1.6; }
+.tabs span { display: block; font: 700 18px/1.15 var(--hand); color: var(--navy); }
+.tabs [aria-selected=true] { background: var(--navy); border-color: var(--navy); color: #dfe5f7; }
+.tabs [aria-selected=true] span { color: #fff; }
+.times { position: relative; margin-top: 12px; padding: 4px 0; }
+.times::before { content: ""; position: absolute; left: 58px; top: 12px; bottom: 22px; width: 2px; background: repeating-linear-gradient(var(--line) 0 4px, transparent 4px 8px); }
+.times li { position: relative; padding: 7px 0 7px 74px; }
+.times time { position: absolute; left: 0; top: 7.5px; width: 44px; text-align: right; font-size: 12px; font-weight: 800; color: var(--red); }
+.times li::before { content: ""; position: absolute; left: 54px; top: 12.6px; width: 14px; height: 14px; border: 2px solid var(--red); border-radius: 50%; background: #fff; }
+.times b { font-weight: 700; }
+.times small { font-size: 12px; color: var(--mute); }
+.times mark { padding: 5px 10px 5px 11px; border-radius: 8px; background: var(--navy); color: var(--pink); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.note { margin-top: 11px; font-size: 12px; color: var(--mute); }
+
+/* Info */
+.info { padding: 23px 19px 8.4px; }
+.info li { display: grid; grid-template-columns: 76px 1fr; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.info li:last-child { border: 0; }
+.info b { padding-top: 1px; font-size: 12px; font-weight: 700; color: var(--mute); }
+
+footer { margin-top: 40px; text-align: center; }
+footer h2 { color: var(--red); font-size: 18px; line-height: 1.6; }
+footer p { margin-top: 6px; font-size: 12px; color: var(--mute); }
+
+/* Sign-up bar */
+.cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px 20px 14px; background: linear-gradient(rgba(244, 247, 253, 0), #f4f7fd 40%); pointer-events: none; }
+.cta button { display: block; width: 100%; max-width: 500px; height: 54px; margin: 0 auto; border-radius: 999px; background: var(--red); color: #fff; font: 700 22px/1 var(--hand); box-shadow: 0 10px 22px rgba(217, 51, 64, .28); pointer-events: auto; transition: filter .15s; }
+.cta button:hover, .send:hover { filter: brightness(1.06); }
+
+/* Sign-up form */
+dialog { width: 100%; max-width: 540px; max-height: 92vh; margin: auto auto 0; border: 0; border-radius: 28px 28px 0 0; background: var(--ice); color: var(--navy); overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(31, 42, 77, .55); }
+dialog[open] { animation: rise .28s ease-out; }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } }
+.sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 12px; background: var(--ice); }
+.sheet-head .close { width: 44px; height: 44px; margin: -8px; border-radius: 50%; font-size: 16px; }
+form, .done { padding: 0 20px 28px; }
+.demo { padding: 10px 14px; border-radius: 14px; background: var(--blush); color: #a81f2c; font-size: 12px; font-weight: 600; }
+fieldset { border: 0; margin-top: 20px; min-width: 0; }
+legend, .field { font-size: 14px; font-weight: 700; }
+legend i, .field i { color: var(--red); }
+.field { display: block; margin-top: 20px; }
+.field[hidden] { display: none; }
+.field input, .field select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); font: 400 16px var(--body); }
+.field input::placeholder { color: #8a93ad; }
+.pick { display: block; margin-top: 8px; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; }
+.pick > span { display: block; padding: 13px 16px; border: 2px solid transparent; border-radius: 14px; background: #fff; box-shadow: var(--shadow-pack); }
+.pick input:checked + span { border-color: var(--red); background: var(--blush); }
+.pick input:focus-visible + span { outline: 3px solid #456ba9; outline-offset: 2px; }
+.pick strong { display: block; color: var(--red); font-weight: 800; font-size: 17px; }
+.pick small { display: block; font-size: 12px; color: var(--mute); }
+.pick u { text-decoration: none; margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; }
+.pick.row > span { display: flex; justify-content: space-between; align-items: center; }
+.pick.row strong { font-size: 14px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+.agree { display: flex; gap: 10px; margin-top: 14px; padding: 4px 0; font-size: 14px; cursor: pointer; }
+.agree input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--red); }
+.agree + .agree { margin-top: 6px; }
+.sheet-head .tag { font-size: 12px; font-weight: 600; color: var(--mute); }
+.sheet-head h2 { margin-top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.step { display: flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 20px; }
+.step i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 13px var(--body); font-style: normal; }
+.hint { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--mute); }
+.notice { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: #fff; font-size: 13px; box-shadow: var(--shadow-pack); }
+.notice ul { margin: 6px 0 0; padding-left: 18px; color: var(--mute); }
+.total small { display: block; font: 500 12px var(--body); color: var(--mute); }
+.done h2 { margin: 10px 0 6px; font-size: 28px; }
+.receipt { display: grid; grid-template-columns: 72px 1fr; gap: 10px 12px; margin: 16px 0; padding: 16px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-pack); }
+.receipt dt { font-size: 12px; font-weight: 700; color: var(--mute); padding-top: 2px; }
+.receipt dd { margin: 0; font-weight: 600; }
+.copy { display: block; margin-top: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; }
+.done .demo { margin: 12px 0; }
+.error { display: block; width: 100%; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--red); }
+.agree { flex-wrap: wrap; }
+.agree span:not(.error) { flex: 1; }
+[data-need].bad input:not([type=radio]):not([type=checkbox]), [data-need].bad select { border-color: var(--red); }
+.total { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; padding: 16px 20px 12px; border-radius: 20px; background: var(--navy); color: #fff; }
+.total span { font: 700 18px var(--hand); }
+.total b { font-size: 18px; font-weight: 800; }
+.send { display: block; width: 100%; height: 54px; margin-top: 14px; border-radius: 999px; background: var(--red); color: #fff; font: 700 22px/1 var(--hand); box-shadow: 0 10px 22px rgba(217, 51, 64, .28); }
+.done { text-align: center; outline: 0; }
+.done[hidden] { display: none; }
+.done-icon { font-size: 64px; line-height: 1.3; }
+.done .demo { margin: 14px 0 20px; }
+
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="badge">❄ 2027 겨울 · 얼레벌레 참가자 대모집 ❄</span>
+    <h1>얼레벌레<br>스키캠프</h1>
+    <p class="lead">공부도 일도 내려놓고, 얼레벌레 놀러가자!</p>
+    <div class="photo">
+      <img src="snowman-hero.jpg" width="900" height="551" alt="눈밭에서 빨간 베레모와 목도리를 하고 손을 흔드는 눈사람, 말풍선에 마니들 놀러와">
+    </div>
+  </div>
+  <svg class="drift" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#eef3fb" fill-opacity=".7" d="M0 26C90 15 180 11 260 11C420 11 560 30 720 30C880 30 1060 10 1200 10C1290 10 1380 16 1440 22V46H0Z"/>
+    <path fill="#eef3fb" d="M0 34C90 26 180 23 260 23C420 23 560 38 720 38C880 38 1060 23 1200 23C1290 23 1380 27 1440 32V46H0Z"/>
+  </svg>
+</header>
+
+<main>
+  <div class="date snowcap">2027. 2. 19(금) – 21(일) · 모나 용평</div>
+  <div class="facts">
+    <span class="chip">🚌 서울역 셔틀</span>
+    <span class="chip">🏨 2박 3일</span>
+    <span class="chip red">🍷 무제한 와인바</span>
+  </div>
+
+  <section class="night snowcap"><div class="night-in">
+    <span class="chip red">첫날 밤은 와인바</span>
+    <h2>와이낫? 와인나잇!</h2>
+    <p>첫날 스키 타느라 고된 몸, <b>2/19(금) 밤 무제한 와인바</b>에서 녹이자!<br>추가 요금 없이 <b>마음껏</b> 마셔도 돼.</p>
+    <ul class="perks">
+      <li>🌙 2/19(금) 밤</li><li>🍷 다양한 와인</li><li>🍰 달달한 디저트</li><li>♾️ 무제한</li><li class="red">🥂 새로운 친구랑 짠!</li>
+    </ul>
+    <div class="night-photo">
+      <img src="snowman-wine.jpg" width="900" height="456" alt="눈밭에서 레드 와인잔을 들고 웃는 눈사람">
+      <span>와인 한 잔이면 오늘의 꽈당도 추억이지</span>
+    </div>
+  </div></section>
+
+  <section>
+    <div class="eyebrow"><span class="chip">포함 내역</span><small><i>❄</i>얼레벌레 스키캠프</small></div>
+    <h2>몸만 와, <em>나머진 다 챙겨줄게!</em></h2>
+    <p class="sub">2박 3일 기준 · 셔틀부터 와인바까지 한 번에</p>
+    <ul class="items">
+      <li><i>🚌</i>셔틀</li><li><i>🚡</i>리프트권</li>
+      <li><i>🏠</i>숙박</li><li><i>🍲</i>식사</li>
+      <li><i>⛷️</i>스키/부츠 렌탈</li><li><i>⛑️</i>헬멧/폴 렌탈</li>
+      <li><i>🩹</i>레저 보험</li><li><i>🎁</i>이벤트 상품</li>
+      <li class="pink"><i>🙌</i>강습<b>풀패키지</b></li><li class="opt"><i>🧥</i>의류 렌탈<b>옵션</b></li>
+      <li class="opt"><i>🧤</i>장갑<b>옵션</b></li><li class="wine"><i>🍷</i>무제한 와인바</li>
+    </ul>
+    <div class="seats snowcap">
+      <span class="seats-label">남은 자리</span>
+      <span class="meter" id="meter" role="img" aria-label="45석 중 39석 남음"><span id="bar"></span></span>
+      <span class="seats-num"><b id="remain">39</b> / <span id="cap">45</span>석</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><span class="chip">참가비</span><small><i>❄</i>얼레벌레 스키캠프</small></div>
+    <h2>패키지는 <em>두 가지!</em></h2>
+    <div class="packs">
+      <div class="pack"><h3>올패키지</h3><strong>359,000원</strong><p>셔틀·리프트권·숙박·식사·장비·보험·이벤트 + 🍷 무제한 와인바</p></div>
+      <div class="pack"><h3>풀패키지</h3><strong>459,000원</strong><p>올패키지 전부 + 그룹 강습</p></div>
+      <div class="extra"><span>🧥 의류(스키복) 렌탈</span><b>+25,000원</b></div>
+      <div class="extra"><span>🧤 장갑</span><b>+15,000원</b></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><span class="chip">일정</span><small><i>❄</i>2박 3일 타임테이블</small></div>
+    <h2>이렇게 <em>놀 거야!</em></h2>
+    <div class="card plan">
+      <div class="tabs" role="tablist" aria-label="날짜">
+        <button type="button" role="tab" id="tab1" aria-controls="day" aria-selected="true">DAY 1<span>2/19 금</span></button>
+        <button type="button" role="tab" id="tab2" aria-controls="day" aria-selected="false" tabindex="-1">DAY 2<span>2/20 토</span></button>
+        <button type="button" role="tab" id="tab3" aria-controls="day" aria-selected="false" tabindex="-1">DAY 3<span>2/21 일</span></button>
+      </div>
+      <ul class="times" id="day" role="tabpanel" aria-labelledby="tab1">
+        <li><time>08:00</time><b>서울역 셔틀 탑승</b></li>
+        <li><time>10:50</time>스키복 렌탈 <small>(의류 렌탈 신청자)</small></li>
+        <li><time>11:30</time><b>모나 용평 도착</b></li>
+        <li><time>12:00</time>점심</li>
+        <li><time>13:00</time>장비 렌탈</li>
+        <li><time>13:30</time><b>강습 1회차 <small>(풀패키지)</small> · 자유 스키</b></li>
+        <li><time>18:00</time>저녁</li>
+        <li><time>19:00</time>야간 스키 · 휴식</li>
+        <li><time>21:00</time><mark>🍷 무제한 와인바 · 조별 아이스브레이킹</mark></li>
+      </ul>
+      <p class="note">* 일정은 날씨와 현장 상황에 따라 조금 바뀔 수 있어요.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><span class="chip">안내</span><small><i>❄</i>신청 전에 확인!</small></div>
+    <div class="card info">
+      <ul>
+        <li><b>대상</b><span>성인 누구나 (스키 처음이어도 OK)</span></li>
+        <li><b>집결</b><span>서울역 셔틀 탑승 (개별 이동도 가능)</span></li>
+        <li><b>신청</b><span>신청서 작성 → 입금 → 확정 후 카톡으로 상세정보 링크 안내</span></li>
+        <li><b>입금</b><span>카카오뱅크 3333-32-2468358 유빌롱(UBlong)</span></li>
+        <li><b>환불</b><span>입금 후 환불 불가 · 양도 가능</span></li>
+        <li><b>문의</b><span>010-5734-2024 / 010-5123-0213</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <h2>❄ 마니들 놀러와! ❄</h2>
+    <p>문의 010-5734-2024 / 010-5123-0213<br>UBlong · 얼레벌레 스키캠프</p>
+  </footer>
+</main>
+
+<div class="cta"><button type="button" class="snowcap" id="open-form">신청서 작성하러 가기 →</button></div>
+
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div><span class="chip">참가 신청</span> <small class="tag">❄ 얼레벌레 스키캠프</small>
+    <h2 id="sheet-title">자리 있을 때 <em>신청하자!</em></h2></div>
+    <button type="button" class="close" aria-label="캠프 안내 다시 보기">✕</button>
+  </div>
+  <form id="form" novalidate>
+        <h3 class="step"><i>1</i>패키지 고르기</h3>
+    <fieldset data-need="패키지를 골라 주세요.">
+      <legend class="sr">패키지</legend>
+      <label class="pick"><input type="radio" name="pkg" value="ALL" data-price="359000" data-name="올패키지" required><span><b>올패키지</b><strong>359,000원</strong><small>🍷 무제한 와인바 · 셔틀 · 리프트권 · 숙박 · 식사 · 스키/부츠 · 헬멧/폴 · 레저보험 · 이벤트 상품</small></span></label>
+      <label class="pick"><input type="radio" name="pkg" value="FULL" data-price="459000" data-name="풀패키지"><span><b><u>강습 포함</u> 풀패키지</b><strong>459,000원</strong><small>올패키지 전부 (🍷 무제한 와인바 포함) + 그룹 강습</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>추가 옵션</legend>
+      <label class="pick row"><input type="checkbox" name="clothing" data-price="25000"><span><b>의류(스키복) 렌탈</b><strong>+25,000원</strong></span></label>
+      <label class="pick row"><input type="checkbox" name="gloves" data-price="15000"><span><b>장갑 구입</b><strong>+15,000원</strong></span></label>
+    </fieldset>
+    <h3 class="step"><i>2</i>참가자 정보</h3>
+    <label class="field" data-need="이름을 적어 주세요.">이름 <i>*</i><input type="text" name="fullname" autocomplete="off" required></label>
+    <fieldset data-need="성별을 골라 주세요.">
+      <legend>성별 <i>*</i></legend>
+      <div class="pair">
+        <label class="pick"><input type="radio" name="gender" value="여성" required><span><b>여성</b></span></label>
+        <label class="pick"><input type="radio" name="gender" value="남성"><span><b>남성</b></span></label>
+      </div>
+    </fieldset>
+    <label class="field" data-need="출생연도를 네 자리로 적어 주세요. 성인만 참가할 수 있어요.">출생연도 <i>*</i><input type="number" name="birthYear" placeholder="예) 1998" min="1940" max="2007" inputmode="numeric" required><small class="hint">성인만 참가할 수 있어요.</small></label>
+    <label class="field" data-need="연락처를 010-0000-0000 형식으로 적어 주세요.">연락처 <i>*</i><input type="tel" name="phone" placeholder="010-0000-0000" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" autocomplete="off" required></label>
+    <label class="field">직업 / 소속<input type="text" name="job" placeholder="예) 직장인, ○○대 재학 (선택)"></label>
+    <h3 class="step"><i>3</i>이동 · 입금</h3>
+    <fieldset data-need="이동 방법을 골라 주세요.">
+      <legend>이동 <i>*</i></legend>
+      <div class="pair">
+        <label class="pick"><input type="radio" name="shuttle" value="서울역 셔틀" required><span><b>서울역 셔틀</b></span></label>
+        <label class="pick"><input type="radio" name="shuttle" value="개별 이동"><span><b>개별 이동</b></span></label>
+      </div>
+    </fieldset>
+    <label class="field" data-need="알게 된 경로를 골라 주세요.">어떻게 알고 오셨나요? <i>*</i>
+      <select name="channel" required><option value="">선택해 주세요</option><option>인스타그램</option><option>카카오톡 단톡방</option><option>지인 추천</option><option>에브리타임</option><option>이전 캠프 참가</option><option>기타</option></select></label>
+    <label class="field" id="etc" hidden>추천인 또는 경로<input type="text" name="channelEtc" placeholder="추천인 이름 또는 경로"></label>
+    <label class="field" data-need="입금자명을 적어 주세요.">입금자명 <i>*</i><input type="text" name="depositor" autocomplete="off" required><small class="hint">신청자 이름과 다르면 꼭 적어주세요.</small></label>
+    <h3 class="step"><i>4</i>안내 및 동의</h3>
+    <div class="notice"><b>꼭 읽어주세요</b><ul><li>입금 후 환불은 불가하고, 다른 분께 양도는 가능해요.</li><li>입금이 확인되어야 자리가 확정돼요.</li><li>입금 확인 후 카톡으로 상세정보 작성 링크를 보내드려요.</li></ul></div>
+    <label class="agree" data-need="환불 규정에 동의해 주세요."><input type="checkbox" name="agreeRefund" required><span>(필수) 환불 규정을 확인했고 동의합니다.</span></label>
+    <label class="agree" data-need="개인정보 이용에 동의해 주세요."><input type="checkbox" name="agreePrivacy" required><span>(필수) 캠프 운영(배정·연락·보험)을 위해 이름, 성별, 출생연도, 연락처를 수집·이용하는 데 동의합니다. 캠프 종료 후 파기됩니다.</span></label>
+    <div class="total snowcap"><span>총 입금액<small id="pkg-name">패키지를 골라주세요</small></span><b id="total" aria-live="polite">0원</b></div>
+    <p class="error" id="err" role="alert" aria-live="polite"></p>
+    <button type="submit" class="send" id="btn">얼레벌레 신청하기!</button>
+  </form>
+  <div class="done" hidden tabindex="-1">
+    <span class="chip red">신청 완료</span>
+    <h2>마니들 놀러와! ☃️</h2>
+    <p>아래 계좌로 입금해 주시면 확인 후 카톡으로 연락드릴게요.</p>
+    <dl class="receipt">
+      <dt>신청번호</dt><dd id="d-no"></dd>
+      <dt>패키지</dt><dd id="d-pkg"></dd>
+      <dt>입금액</dt><dd id="d-total"></dd>
+      <dt>입금자명</dt><dd id="d-dep"></dd>
+      <dt>계좌</dt><dd>카카오뱅크 3333-32-2468358 유빌롱(UBlong) <button type="button" class="copy" id="copy">계좌번호 복사</button></dd>
+    </dl>
+    <p class="hint">입금이 확인되어야 자리가 확정돼요. 🍷 무제한 와인바에서 짠하자!</p>
+        <button type="button" class="send close">캠프 안내 다시 보기</button>
+  </div>
+</dialog>
+
+<script>
+{
+'use strict';
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+/* Day tabs. Day 1 is in the page. */
+const day = $('#day');
+const plans = [
+  day.innerHTML,
+  [['09:00', '<b>강습 2회차 <small>(풀패키지)</small> · 자유 스키</b>'], ['13:00', '점심'], ['14:00', '오후 스키 또는 발왕산 케이블카'], ['18:00', '저녁'], ['19:30', '<mark>얼레벌레의 밤 (짝게임 결과 발표 · 상품)</mark>']],
+  [['09:00', '오전 스키 · 휴식'], ['12:00', '장비 반납'], ['12:40', '<b>셔틀 탑승</b>'], ['13:00', '<b>서울로 출발 👋</b>']],
+].map(p => typeof p === 'string' ? p : p.map(([t, x]) => `<li><time>${t}</time>${x}</li>`).join(''));
+const tabs = $$('[role=tab]');
+function pick(i, focus) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  day.innerHTML = plans[i];
+  day.setAttribute('aria-labelledby', tabs[i].id);
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(i));
+  t.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) pick((i + step + tabs.length) % tabs.length, true);
+  });
+});
+
+/* Sign-up sheet: sends to the camp's Google Apps Script (Google Sheet) */
+const API = 'https://script.google.com/macros/s/AKfycbzTor6W4hnI3GcFsqRaJJG2nUXGaxGkVjWGoYkJx35nL9DvzBOr2zpFzUnSHxxaY-r1/exec';
+const api = (action, ...args) => fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, args }) })
+  .then(r => r.json(), () => { throw new Error('연결이 불안정해요. 잠시 후 다시 시도해 주세요.'); })
+  .then(j => { if (!j.ok) throw new Error(j.error || '오류가 났어요'); return j.data; });
+
+const sheet = $('#sheet'), form = $('#form'), done = $('.done'), head = $('.sheet-head'), btn = $('#btn'), err = $('#err');
+const won = n => n.toLocaleString('ko-KR') + '원';
+const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+let full = false;
+function total() {
+  return $$('[name=pkg]:checked, [name=clothing]:checked, [name=gloves]:checked', form).reduce((s, x) => s + +x.dataset.price, 0);
+}
+function calc() {
+  const pk = $('[name=pkg]:checked', form);
+  const extras = [form.clothing.checked && '의류', form.gloves.checked && '장갑'].filter(Boolean);
+  $('#total').textContent = won(total());
+  $('#pkg-name').textContent = pk ? pk.dataset.name + (extras.length ? ' + ' + extras.join(' · ') : '') : '패키지를 골라주세요';
+}
+function show(finished) { form.hidden = finished; head.hidden = finished; done.hidden = !finished; head.style.display = finished ? 'none' : ''; sheet.scrollTop = 0; }
+function loadStatus() {
+  api('getStatus').then(s => {
+    $('#remain').textContent = s.remaining; $('#cap').textContent = s.capacity;
+    $('#bar').style.width = Math.round((s.capacity - s.remaining) / s.capacity * 100) + '%';
+    $('#meter').setAttribute('aria-label', `${s.capacity}석 중 ${s.remaining}석 남음`);
+    full = s.remaining <= 0;
+    if (full) { btn.disabled = true; btn.textContent = '모집 마감!'; $('#open-form').textContent = '모집 마감! 문의 주세요'; }
+  }).catch(() => {});
+}
+loadStatus();
+
+$('#open-form').addEventListener('click', () => {
+  show(false);
+  sheet.showModal();
+  document.documentElement.style.overflow = 'hidden';
+});
+sheet.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+$$('.close', sheet).forEach(b => b.addEventListener('click', () => sheet.close()));
+
+function check(box) {
+  const ok = $$('input, select', box).every(x => x.checkValidity());
+  box.classList.toggle('bad', !ok);
+  let msg = $('.error', box);
+  if (ok) msg?.remove();
+  else if (!msg) {
+    msg = document.createElement('span');
+    msg.className = 'error';
+    msg.setAttribute('role', 'alert');
+    msg.textContent = box.dataset.need;
+    box.append(msg);
+  }
+  return ok;
+}
+form.addEventListener('input', e => {
+  calc();
+  $('#etc').hidden = !['지인 추천', '기타'].includes(form.channel.value);
+  const box = e.target.closest('.bad');
+  if (box) check(box);
+});
+form.fullname.addEventListener('blur', () => { if (!form.depositor.value) form.depositor.value = form.fullname.value.trim(); });
+form.phone.addEventListener('input', function () {
+  const d = this.value.replace(/\D/g, '').slice(0, 11);
+  this.value = d.length > 7 ? d.replace(/(\d{3})(\d{4})(\d{0,4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d{0,4})/, '$1-$2') : d;
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  err.textContent = '';
+  if (full) return;
+  const bad = $$('[data-need]', form).filter(b => !check(b));
+  if (bad.length) {
+    bad[0].scrollIntoView({ block: 'center' });
+    $('input, select', bad[0]).focus({ preventScroll: true });
+    return;
+  }
+  if (form.channel.value === '지인 추천' && !form.channelEtc.value.trim()) {
+    err.textContent = '추천해 준 분 이름을 적어주세요.';
+    form.channelEtc.focus();
+    return;
+  }
+  const data = {
+    pkg: val('pkg'), clothing: form.clothing.checked, gloves: form.gloves.checked,
+    name: form.fullname.value.trim(), gender: val('gender'), birthYear: form.birthYear.value,
+    phone: form.phone.value, job: form.job.value, shuttle: val('shuttle'),
+    channel: form.channel.value, channelEtc: form.channelEtc.value.trim(),
+    depositor: form.depositor.value.trim(),
+    agreeRefund: form.agreeRefund.checked, agreePrivacy: form.agreePrivacy.checked
+  };
+  btn.disabled = true; btn.textContent = '신청 중…';
+  api('submitApplication', data).then(r => {
+    $('#d-no').textContent = r.no;
+    $('#d-pkg').textContent = r.pkgName + (r.giftGloves ? ' + 장갑 증정' : '');
+    $('#d-total').textContent = won(r.total);
+    $('#d-dep').textContent = r.depositor;
+    form.reset(); calc();
+    $('#etc').hidden = true;
+    show(true);
+    done.focus();
+    loadStatus();
+  }).catch(ex => {
+    err.textContent = String(ex && ex.message || '오류가 났어요').replace(/^Error:\s*/, '');
+    loadStatus();
+  }).finally(() => { if (!full) { btn.disabled = false; btn.textContent = '얼레벌레 신청하기!'; } });
+});
+
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('3333322468358'); b.textContent = '복사했어요!'; }
+  catch { b.textContent = '3333-32-2468358'; }
+  setTimeout(() => { b.textContent = '계좌번호 복사'; }, 2000);
+});
+
+/* Falling snow */
+const snow = $('.snow'), g = snow.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let w = 0, h = 0, flakes = [], last = 0;
+const flake = y => ({ x: Math.random() * w, y: y ?? Math.random() * h, r: .8 + Math.random() ** 2 * 2.6, v: 14 + Math.random() * 30, p: Math.random() * 6.3, a: .55 + Math.random() * .4 });
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2), nw = innerWidth, nh = innerHeight;
+  if (nw === w && nh === h) return;
+  w = nw; h = nh;
+  snow.width = w * d; snow.height = h * d;
+  snow.style.height = h + 'px';
+  g.setTransform(d, 0, 0, d, 0, 0);
+  flakes = Array.from({ length: Math.round(Math.min(60, 22 + w / 38)) }, () => flake());
+  draw();
+}
+function draw() {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#fff';
+  for (const f of flakes) {
+    g.globalAlpha = f.a;
+    g.beginPath();
+    g.arc(f.x + Math.sin(f.p) * 10, f.y, f.r, 0, 7);
+    g.fill();
+  }
+}
+function tick(t) {
+  const dt = Math.min(.05, (t - last) / 1000);
+  last = t;
+  if (!still.matches) {
+    flakes.forEach((f, i) => { f.y += f.v * dt; f.p += dt; if (f.y > h + 5) flakes[i] = flake(-5); });
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+size();
+addEventListener('resize', size);
+requestAnimationFrame(tick);
+
+}
+</script>
+</body>
+</html>
