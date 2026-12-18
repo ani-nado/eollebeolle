@@ -718,6 +718,13 @@ requestAnimationFrame(tick);
 
 }
 </script>
+<script>
+/* GoatCounter: the canonical link would drop ?ref=, so count the landing page as /eollebeolle/?ref=채널 */
+window.goatcounter = { path: function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  return location.pathname + (r ? '?ref=' + r.trim().slice(0, 40) : '');
+} };
+</script>
 <script data-goatcounter="https://ani-nado.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
