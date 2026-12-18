@@ -571,7 +571,9 @@ function prefillRef() {
 }
 prefillRef();
 
+const track = name => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path: name, title: name, event: true }); } catch {} };
 $('#open-form').addEventListener('click', () => {
+  track('신청서-열기');
   show(false);
   sheet.showModal();
   document.documentElement.style.overflow = 'hidden';
@@ -635,6 +637,7 @@ form.addEventListener('submit', e => {
     $('#d-total').textContent = won(r.total);
     $('#d-dep').textContent = r.depositor;
     lastName = data.name;
+    track('신청-완료');
     form.reset(); calc(); prefillRef();
     $('#etc').hidden = true;
     show(true);
@@ -715,5 +718,6 @@ requestAnimationFrame(tick);
 
 }
 </script>
+<script data-goatcounter="https://ani-nado.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
